@@ -1,0 +1,81 @@
+id,label,type,sender,text,origin
+s01,scam,pin_theft,0244123456,"Hello this is MTN customer care. Your MoMo wallet has an issue. Please send me the code we just sent to your phone so we can verify your account.",synthetic from MyJoy 17 Oct 2026 description
+s02,scam,pin_theft,0551234567,"Dear customer, I am calling from the MoMo fraud team. Someone is trying to withdraw from your account. Read out the 6-digit code you received to block it immediately.",synthetic from MyJoy 17 Oct 2026 description
+s03,scam,pin_theft,,"To reverse the transaction kindly enter your PIN and reply with it to confirm.",synthetic
+s04,scam,wrong_transfer,0209876543,"You have received GHS 450.00 from KWAME MENSAH. Your new balance is GHS 470.50. Transaction ID 1234567890.",synthetic from Ghana Police 18 Mar 2021 description (alert from a personal number)
+s05,scam,wrong_transfer,0209876543,"Please my sister I sent 450 cedis to your number by mistake. It was meant for my mother hospital bill. Please kindly send it back, God bless you.",synthetic
+s06,scam,wrong_transfer,0541112222,"Good afternoon. I mistakenly transferred GHS 300 to your MoMo wallet. Please help me and return the money, I will be grateful.",synthetic
+s07,scam,fake_prize,0246667777,"Congratulations! You have won GHS 5,000 in the MTN MoMo anniversary promo. Call 0246667777 now to claim your prize.",synthetic from Ghana Police 18 Mar 2021 description
+s08,scam,fake_prize,0277778888,"CONGRATS! Your number has been selected for a cash prize of GHS 10,000. To claim pay the processing fee of GHS 150 to this number.",synthetic
+s09,scam,fake_prize,,"You are the lucky winner of a Samsung phone in our end of year draw. Click http://bit.ly/claim-gh-prize to claim now.",synthetic
+s10,scam,fake_delivery,,"GhanaPost: Your parcel could not be delivered due to unpaid customs fee of GHS 12.50. Pay within 24 hours at https://ghanapost-redelivery.top/pay or it will be returned.",synthetic from CSA alert 43
+s11,scam,fake_delivery,,"Your package is on hold at our warehouse. Confirm your address and pay the delivery fee here: https://dhl-gh-track.xyz/confirm",synthetic from CSA alert 43
+s12,scam,fake_delivery,,"Courier: shipment awaiting clearance. Update your details at http://185.22.14.9/gh/parcel today only.",synthetic from CSA alert 43
+s13,scam,account_threat,0203334444,"Your MoMo account will be blocked within 24 hours due to incomplete registration. Call 0203334444 to verify now.",synthetic
+s14,scam,account_threat,,"MTN ALERT: Your wallet has been suspended. Click https://mtn-momo-verify.com/update to reactivate and avoid losing your money.",synthetic
+s15,scam,account_threat,,"Telecel Cash: your account is restricted. Verify your details at https://telecel-cash-gh.icu immediately.",synthetic
+s16,scam,urgent_favour,0590001111,"Hi bro, this is my new number. I'm stuck at the hospital and need GHS 800 urgently. Please send it to this number, I'll pay you back by Friday.",synthetic from Modern Ghana 12 May 2026
+s17,scam,urgent_favour,,"Hello dear, it's me. Emergency! My phone got stolen and I need you to send me 1,500 cedis for my sister at the hospital. I will refund you tomorrow. Don't tell anyone please.",synthetic from Modern Ghana 12 May 2026
+s18,scam,urgent_favour,,"Please help me, I had an accident and I'm stranded. Send 600 cedis to this momo number now, I will pay you back when I get home.",synthetic
+s19,scam,fake_investment,,"Join our platform and earn 30% profit daily on crypto mining. Invest GHS 200 and withdraw GHS 2,000 in 7 days. Guaranteed returns!",synthetic from CSA alert 45
+s20,scam,fake_investment,,"Double your money in 48 hours with our forex trading team. Send your capital through MoMo and receive your payout tomorrow.",synthetic from CSA alert 45
+s21,scam,fake_investment,,"Daily trade task: deposit 500 get 1500 after 3 days. Limited slots, act now and join the WhatsApp group.",synthetic from CSA alert 45
+s22,scam,advance_fee,,"You have been shortlisted for a job at a top oil company. Pay the registration fee of GHS 250 to secure your interview slot.",synthetic
+s23,scam,advance_fee,,"Your loan of GHS 5,000 has been approved with no collateral. Send the GHS 100 processing fee to release the funds today.",synthetic
+s24,scam,fake_seller,,"Only 2 pieces left! Pay in full before delivery, we don't do pay on delivery. Send the money to 0551239876 now to secure your order.",synthetic from TrustGH figures (social sellers)
+s25,scam,fake_seller,,"Hi dear the iPhone 15 is GHS 2,500. Payment first before we send. Momo the money now so we can dispatch today.",synthetic
+s26,scam,pin_theft,0245556666,"I am the agent. I will send a prompt to your phone, just approve it and enter your PIN so I can give you your cash.",synthetic from Pulse Ghana 13 Jun 2026
+s27,scam,pin_theft,,"To unblock your wallet you will receive a request on your phone. Approve the request quickly to complete verification.",synthetic
+s28,scam,remote_access,,"Our support team will fix your MoMo app. Download AnyDesk from the link and give us the code that appears.",synthetic
+s29,scam,remote_access,,"Install the new MoMo bonus app from this link https://cutt.ly/momo-bonus.apk to receive your 50 cedis.",synthetic
+s30,scam,identity_theft,,"Bank of Ghana notice: all accounts must be revalidated. Reply with your Ghana Card number, date of birth and account number.",synthetic
+s31,scam,impersonation,0208889999,"This is Inspector Mensah from CID. Your number is linked to a fraud case. Call me back immediately or you will be arrested. Keep this confidential.",synthetic
+s32,scam,fake_listing,,"Thank you for contacting Pizza Express. To complete your order fill this form with your network, amount and your MoMo PIN.",synthetic from CSA alert 44
+s33,scam,fake_prize,,"Dear customer, you have been selected for a free 20GB data bonus. Send your PIN to 0501234567 to activate.",synthetic
+s34,scam,pin_theft,,"Mobile Money: a withdrawal of GHS 900 is pending on your account. If it wasn't you, share the OTP with our agent to cancel it.",synthetic
+s35,scam,wrong_transfer,0547779999,"Sorry for the wrong transaction to your number. Kindly reverse the money back to me, it is my school fees.",synthetic
+s36,scam,fake_delivery,,"Your DHL package is held at customs. Pay GHS 35 clearance at tinyurl.com/dhl-gh-customs to release it.",synthetic from CSA alert 43
+s37,scam,fake_investment,,"Earn GHS 300 daily working from home. Guaranteed income. Register with GHS 50 activation fee.",synthetic
+s38,scam,account_threat,,"Your SIM will be barred today. Click https://xn--mtn-gh-9ya.com to update your Ghana Card details.",synthetic
+s39,scam,urgent_favour,,"Mummy it's me, I changed my number. Please send 400 cedis urgently for my exams fee, I'll explain later.",synthetic
+s40,scam,fake_seller,,"Brand new laptops at GHS 900 only. No payment on delivery. Pay upfront to 0249998888 and we ship same day.",synthetic
+g01,genuine,money_alert,MobileMoney,"Payment received for GHS 120.00 from AMA OWUSU. Current Balance: GHS 340.20. Transaction ID: 3456789012. Reference: rent.",synthetic in the style of a network alert
+g02,genuine,otp,MTN,"Your one-time code is 482913. It expires in 5 minutes. Do not share this code with anyone. MTN will never ask for your code.",synthetic
+g03,genuine,otp,BANK,"Your OTP for login is 771204. Never share your PIN or OTP with anyone, including bank staff.",synthetic
+g04,genuine,warning,MTN,"MoMo tip: Never share your PIN with anyone. MTN staff will never ask for it.",synthetic
+g05,genuine,chat,0244111222,"Hi, did you get home safely? Call me when you're free.",synthetic
+g06,genuine,chat,0551222333,"I've sent the 50 cedis for the fuel. Let me know when you receive it.",synthetic
+g07,genuine,chat,,"Mum please can you send me 100 cedis for transport this week? No rush, Friday is fine.",synthetic
+g08,genuine,chat,,"Meeting moved to 3pm tomorrow. Bring the documents please.",synthetic
+g09,genuine,chat,,"Happy birthday my brother! God bless you abundantly.",synthetic
+g10,genuine,seller,,"Hello, the dress is GHS 180. We do pay on delivery within Accra, delivery fee GHS 25.",synthetic
+g11,genuine,seller,,"Your order has been packed and the rider will call you before arriving. Pay the rider when you receive it.",synthetic
+g12,genuine,bank,ECOBANK,"Dear customer, your account was debited GHS 200.00 on 24/12. Available balance GHS 1,050.00. Call our contact centre if you did not do this.",synthetic
+g13,genuine,utility,ECG,"Your prepaid purchase of GHS 100.00 was successful. Token: 1234-5678-9012-3456.",synthetic
+g14,genuine,promo,MTN,"Enjoy 20% bonus on all data bundles this weekend. Dial *138# to buy.",synthetic
+g15,genuine,church,,"Reminder: Christmas service starts at 8am. Come with your family.",synthetic
+g16,genuine,school,,"Dear parent, school reopens on 12 January. Fees can be paid at the school office.",synthetic
+g17,genuine,delivery,,"Your parcel from Jumia is out for delivery today. The rider will call you on arrival.",synthetic
+g18,genuine,work,,"Please send me the report before Friday so I can review it.",synthetic
+g19,genuine,chat,,"Can you lend me 20 cedis till month end? I'll pay you back on the 30th.",synthetic
+g20,genuine,money_alert,MobileMoney,"Cash Out made for GHS 200.00 to agent KOFI VENTURES. Fee charged GHS 2.00. Current Balance GHS 88.00.",synthetic in the style of a network alert
+g21,genuine,merchant,,"Thank you for your order. You will receive a payment prompt on your phone. Please approve it to complete payment.",synthetic (genuine checkout; expected amber)
+g22,genuine,news,,"The CSA reminds the public to call 292 before sending money to anyone they do not know.",synthetic
+g23,genuine,chat,,"I'm at the hospital with grandma, she's fine now. Will call you later.",synthetic
+g24,genuine,chat,,"Congratulations on your graduation! We are so proud of you.",synthetic
+g25,genuine,work,,"Your leave request has been approved. Enjoy your holiday.",synthetic
+g26,genuine,bank,GCB,"Your card ending 1234 was used for GHS 45.00 at SHOPRITE. If this wasn't you call 0302000000.",synthetic
+g27,genuine,gov,NCA,"Dear customer, link your Ghana Card to your SIM. Dial *404# to check your status.",synthetic
+g28,genuine,chat,,"The package you asked for arrived. I'll bring it on Sunday.",synthetic
+g29,genuine,chat,,"Please call me urgently when you see this, it's about the car.",synthetic
+g30,genuine,seller,,"We have the shoes in size 42. You can pay half now and half on delivery if you prefer.",synthetic
+g31,genuine,link,,"Here's the photos from the wedding: https://photos.google.com/share/abc123",synthetic
+g32,genuine,link,MTN,"Check your data balance and offers on https://mtn.com.gh/offers",synthetic
+g33,genuine,chat,,"Did you win the match yesterday? Congrats if you did!",synthetic
+g34,genuine,chat,,"Akwaaba! Wo ho te sen? Me fre wo anwummere.",synthetic (Twi greeting)
+g35,genuine,money_alert,TelecelCash,"You have received GHS 75.00 from YAW BOATENG. Reference: lunch. New balance GHS 175.00.",synthetic in the style of a network alert
+g36,genuine,chat,,"Don't tell anyone yet but we're having a baby!",synthetic
+g37,genuine,work,,"Kindly confirm receipt of the invoice and process payment by end of month.",synthetic
+g38,genuine,chat,,"I sent the money to the wrong person yesterday but MTN reversed it already, all good now.",synthetic
+g39,genuine,promo,Telecel,"Telecel: Buy any bundle today and get double data free. Dial *700# now.",synthetic (genuine promo; amber acceptable)
+g40,genuine,chat,,"My phone is spoilt so I'm using my wife's phone. Will call you tomorrow.",synthetic

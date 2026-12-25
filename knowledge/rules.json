@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "updated": "2026-12-25",
+  "notes": "Patterns are Java regular expressions, matched case-insensitively against normalised text (lower case, single spaces, GH¢/₵ written as 'ghs'). 'anyOf' patterns are tried one sentence at a time and 'unless' is checked in that same sentence, so a genuine 'do not share your PIN' line doesn't trigger the PIN rule. 'allOf' groups must each match somewhere in the message. weight 3 = strong sign on its own (red). Twi patterns are still to be written with Twi speakers. 'boosterOnly' signs (urgency, secrecy, a promise to pay back) only count when another warning sign is present, so a friend's 'call me urgently' stays green.",
+  "rules": [
+    {
+      "id": "asks_secret",
+      "scamType": "pin_theft",
+      "weight": 3,
+      "anyOf": [
+        "\\b(send|give|tell|share|forward|reply with|reply|text|enter|type|provide|read( out)?|confirm|whatsapp|fill( in| out)?|input|submit|include|write)\\b[^.!?\\n]{0,40}\\b(pin|otp|one ?-?time (code|password|pin)|verification code|secret code|security code|password|passcode|6.digit code|4.digit code)\\b",
+        "\\b(your|the) (pin|otp|code)\\b[^.!?\\n]{0,30}\\b(to|so (that )?(we|i) can|for) (verify|confirm|activate|unblock|reverse|claim|complete|stop|cancel|block)",
+        "\\b(send|give|tell|share|forward|read( out)?|reply with)\\b[^.!?\\n]{0,30}\\b(the|that|this) code\\b[^.!?\\n]{0,30}\\b(sent|appears|received|you (got|get)|on your (phone|screen)|that comes|we sent|i sent)",
+        "\\b(form|fill)\\b[^.!?\\n]{0,80}\\b(pin|otp|password)\\b"
+      ],
+      "unless": [
+        "\\b(never|do not|don't|dont|not to|no one|nobody|will not|won't)\\b[^.!?\\n]{0,40}\\b(share|give|send|tell|disclose|ask)",
+        "\\b(share|give|send|tell|disclose)\\b[^.!?\\n]{0,30}\\b(with )?(no one|nobody)\\b"
+      ]
+    },
+    {
+      "id": "wrong_transfer",
+      "scamType": "wrong_transfer",
+      "weight": 3,
+      "allOf": [
+        [
+          "\\b(sent|transferred|transfered|credited|deposited|paid|send)\\b[^.!?\\n]{0,60}\\b(by mistake|accidentally|mistakenly|wrongly|in error|wrong (number|account|wallet|person))",
+          "\\b(mistake|wrong|wrongful|erroneous) (transfer|transaction|payment|number|deposit)",
+          "\\b(mistakenly|wrongly|accidentally|erroneously|mistakingly) (sent|send|transferred|transfered|paid|credited|deposited)\\b"
+        ],
+        [
+          "\\b(send|return|refund|reverse|pay|transfer)\\b[^\\n]{0,40}\\b(back|it|the money|my money|refund)\\b",
+          "\\bplease (help|kindly)\\b"
+        ]
+      ]
+    },
+    {
+      "id": "prize_claim",
+      "scamType": "fake_prize",
+      "weight": 2,
+      "allOf": [
+        [
+          "\\b(you (have|'ve) won|you won|congratulations?|congrats|lucky (winner|draw|customer)|winner|promo(tion)? (winner|draw)|cash prize|grand prize|selected (to receive|for (a|an|the)))\\b"
+        ],
+        [
+          "\\b(call|whatsapp|click|visit|reply|send|pay|fee|charge|processing|contact|text|claim (it|your|now))\\b"
+        ]
+      ],
+      "unless": []
+    },
+    {
+      "id": "fee_upfront",
+      "scamType": "advance_fee",
+      "weight": 2,
+      "allOf": [
+        [
+          "\\b(pay|send|deposit|transfer)\\b(?! on delivery)(?! the rider)[^.!?\\n]{0,40}\\b(fee|charge|tax|levy|clearance|processing|registration|insurance|commitment|activation|delivery cost|handling)\\b"
+        ],
+        [
+          "\\b(prize|won|loan|job|parcel|package|grant|visa|reward|delivery|release|claim|consignment|shipment|bonus|cash out|withdraw)"
+        ]
+      ]
+    },
+    {
+      "id": "parcel_delivery",
+      "scamType": "fake_delivery",
+      "weight": 2,
+      "requiresLink": true,
+      "allOf": [
+        [
+          "\\b(parcel|package|shipment|consignment|delivery|courier|ghana ?post|dhl)\\b"
+        ],
+        [
+          "\\b(fee|pay|payment|clearance|customs|confirm (your )?(address|details)|update (your )?(address|details)|redeliver|re-deliver|on hold|could not be delivered|couldn't be delivered|failed delivery|returned to sender|awaiting)\\b"
+        ]
+      ]
+    },
+    {
+      "id": "account_threat",
+      "scamType": "account_threat",
+      "weight": 2,
+      "allOf": [
+        [
+          "\\b(wallet|account|sim|momo|line|number|mobile money)\\b[^.!?\\n]{0,40}\\b(blocked|suspended|deactivated|closed|frozen|restricted|barred|locked|disabled)\\b"
+        ],
+        [
+          "\\b(call|click|verify|update|reply|send|visit|whatsapp|contact|link|confirm)\\b"
+        ]
+      ]
+    },
+    {
+      "id": "claims_staff",
+      "scamType": "impersonation",
+      "weight": 1,
+      "anyOf": [
+        "\\b(i am|i'm|im|this is|calling from|we are|we're|writing from|on behalf of)\\b[^.!?\\n]{0,25}\\b(mtn|telecel|vodafone|airteltigo|at money|momo|mobile money|customer (care|service|support)|bank|cyber ?security|police|cid|gra|bank of ghana|bog|ghana post|head office|fraud (team|department|unit))\\b",
+        "\\b(mtn|telecel|momo|mobile money|bank|cyber ?security) (staff|agent|officer|official|manager|team)\\b[^.!?\\n]{0,40}\\b(call|calling|contact|whatsapp)"
+      ]
+    },
+    {
+      "id": "urgency",
+      "scamType": "pressure",
+      "weight": 1,
+      "anyOf": [
+        "\\b(urgent|urgently|immediately|right now|asap|act now|hurry|today only|last (chance|warning|notice)|before it'?s too late|expires? (today|soon|tonight))\\b",
+        "\\bwithin \\d+ ?(hours?|hrs?|minutes?|mins?)\\b"
+      ],
+      "boosterOnly": true
+    },
+    {
+      "id": "friend_needs_money",
+      "scamType": "urgent_favour",
+      "weight": 1,
+      "allOf": [
+        [
+          "\\b(emergency|stuck|hospital|accident|stranded|detained|arrested|help me|in trouble|admitted)\\b"
+        ],
+        [
+          "\\b(send|borrow|lend|loan|transfer|momo me|send me|need)\\b[^\\n]{0,40}\\b(money|ghs|cedis?|\\d{2,})"
+        ]
+      ]
+    },
+    {
+      "id": "promise_payback",
+      "scamType": "urgent_favour",
+      "weight": 1,
+      "anyOf": [
+        "\\b(i'?ll|i will|i'm going to|will) (pay|refund|return|give) (you|it)( back)?\\b[^.!?\\n]{0,30}\\b(back|by|tomorrow|friday|monday|weekend|next week|when)",
+        "\\bpay you back\\b"
+      ],
+      "boosterOnly": true
+    },
+    {
+      "id": "new_number",
+      "scamType": "impersonation",
+      "weight": 2,
+      "allOf": [
+        [
+          "\\b(this is my new (number|line|whatsapp)|my new (number|line) is|i (have )?changed my (number|line)|my (phone|sim|whatsapp) (got |was |is )?(spoilt|spoiled|lost|stolen|broken|hacked|blocked))\\b",
+          "\\bsave (this|my new) (number|contact)\\b"
+        ],
+        [
+          "\\b(send|momo|transfer|lend|borrow|loan|ghs|cedis?|money)\\b"
+        ]
+      ]
+    },
+    {
+      "id": "investment_multiply",
+      "scamType": "fake_investment",
+      "weight": 3,
+      "anyOf": [
+        "\\b(double|triple|multiply)\\b[^.!?\\n]{0,20}\\b(your )?(money|cash|investment|capital|cedis)\\b",
+        "\\b\\d{2,3} ?% (profit|returns?|interest|roi)\\b[^.!?\\n]{0,30}\\b(daily|weekly|per (day|week)|every (day|week)|in \\d+ (days|weeks|hours))",
+        "\\b(invest|deposit) (ghs ?)?\\d+[^.!?\\n]{0,30}\\b(get|earn|receive|withdraw) (ghs ?)?\\d+"
+      ]
+    },
+    {
+      "id": "investment_returns",
+      "scamType": "fake_investment",
+      "weight": 2,
+      "anyOf": [
+        "\\bguaranteed\\b[^.!?\\n]{0,20}\\b(profit|returns?|income|interest|payout)\\b",
+        "\\b(forex|crypto|bitcoin|binary option|usdt)\\b[^.!?\\n]{0,40}\\b(earn|profit|returns?|payout)\\b"
+      ]
+    },
+    {
+      "id": "too_good_offer",
+      "scamType": "advance_fee",
+      "weight": 1,
+      "anyOf": [
+        "\\b(you have been (selected|shortlisted|hired|approved)|job offer|work from home and earn|earn (up to )?ghs ?\\d+ (daily|weekly|per day)|loan (has been )?approved|instant loan|no collateral|free (data|airtime|money|laptop|phone))\\b"
+      ]
+    },
+    {
+      "id": "pay_before_delivery",
+      "scamType": "fake_seller",
+      "weight": 1,
+      "anyOf": [
+        "\\b(pay|payment|send (the )?money|momo (the )?money)\\b[^.!?\\n]{0,25}\\b(first|before|upfront|up front|in advance|in full|before delivery|before we (send|deliver|ship))\\b",
+        "\\bno (pay on delivery|payment on delivery|pod)\\b",
+        "\\b(we|i) (don'?t|do not) (do|accept) (pay(ment)? on delivery|pod)\\b"
+      ]
+    },
+    {
+      "id": "approve_prompt",
+      "scamType": "pin_theft",
+      "weight": 2,
+      "allOf": [
+        [
+          "\\b(approve|accept|confirm|authori[sz]e)\\b[^.!?\\n]{0,30}\\b(prompt|pop ?-?up|request|transaction|notification)\\b"
+        ],
+        [
+          "\\b(i (will|'ll|am going to) send|i'?m sending|you will (get|receive|see)|coming to your phone|i sent you|we (will|'ll) send|on your phone)\\b"
+        ]
+      ]
+    },
+    {
+      "id": "remote_app",
+      "scamType": "remote_access",
+      "weight": 2,
+      "anyOf": [
+        "\\b(download|install)\\b[^.!?\\n]{0,30}\\b(anydesk|teamviewer|quick ?support|rustdesk|airdroid|\\.apk|apk)\\b",
+        "\\b(download|install)\\b[^.!?\\n]{0,40}\\bapp\\b[^.!?\\n]{0,40}\\b(link|below|here)\\b"
+      ]
+    },
+    {
+      "id": "keep_secret",
+      "scamType": "pressure",
+      "weight": 1,
+      "anyOf": [
+        "\\b(don'?t|do not|never) (tell|inform|let) (anyone|anybody|your (family|friends|bank|wife|husband)|them know)\\b",
+        "\\bkeep (this|it) (secret|confidential|between us|private)\\b"
+      ],
+      "boosterOnly": true
+    },
+    {
+      "id": "asks_id_details",
+      "scamType": "identity_theft",
+      "weight": 3,
+      "anyOf": [
+        "\\b(send|reply|provide|confirm|update|submit|enter)\\b[^.!?\\n]{0,30}\\b(ghana ?card (number|details)?|id (card|number)|date of birth|bank details|card number|cvv|account number|full name and)\\b"
+      ],
+      "unless": [
+        "\\b(never|do not|don't|will not|won't)\\b[^.!?\\n]{0,40}\\b(ask|share|send|give)"
+      ]
+    }
+  ]
+}

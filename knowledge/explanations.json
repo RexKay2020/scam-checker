@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "notes": "One short reason and one safe next step for each warning sign. 'tw' (Twi) is empty on purpose: Twi wording will be drafted, then checked and recorded by Twi speakers before launch. Never let software write the Twi a user sees without a speaker checking it.",
+  "verdicts": {
+    "red": {
+      "en": "Don't send money.",
+      "tw": null
+    },
+    "amber": {
+      "en": "Check before you pay.",
+      "tw": null
+    },
+    "green": {
+      "en": "No warning signs found. Stay careful: new scams can look normal.",
+      "tw": null
+    }
+  },
+  "reasons": {
+    "asks_secret": {
+      "en": "It asks for your PIN or a code. Anyone who has it can take money from your wallet.",
+      "next": "Never share your PIN or a code, even with someone who says they work for the network or a bank.",
+      "tw": null
+    },
+    "wrong_transfer": {
+      "en": "It says money was sent to you by mistake and asks you to send it back. This is a common trick: the first payment is often fake or will be reversed.",
+      "next": "Don't send anything. Check your real balance by dialling your network's menu, not by trusting the message. If money really was sent by mistake, the sender can ask the network to reverse it.",
+      "tw": null
+    },
+    "prize_claim": {
+      "en": "It says you won something and asks you to call, click, reply or pay to get it.",
+      "next": "Real promotions don't ask you to pay or give codes to claim a prize. Check with the company's official help line.",
+      "tw": null
+    },
+    "fee_upfront": {
+      "en": "It asks you to pay a fee before you receive a prize, loan, job, parcel or money.",
+      "next": "Don't pay fees to receive something. Check with the company directly using a number you found yourself.",
+      "tw": null
+    },
+    "parcel_delivery": {
+      "en": "It's about a parcel and asks you to pay or enter details through a link. Fake delivery messages often use the names of courier companies.",
+      "next": "Don't pay for a parcel you didn't expect. Check on the courier's own website or office, not through the link.",
+      "tw": null
+    },
+    "account_threat": {
+      "en": "It says your wallet, account or SIM will be blocked and asks you to act.",
+      "next": "Don't use the link or number in the message. Call your network's official help line or visit one of its offices.",
+      "tw": null
+    },
+    "claims_staff": {
+      "en": "The sender says they work for a network, bank or the authorities.",
+      "next": "Hang up or stop replying, then call the official help line yourself to check.",
+      "tw": null
+    },
+    "urgency": {
+      "en": "It pushes you to act fast. Scammers rush people so they don't stop to check.",
+      "next": "Take your time. A real request can wait while you check.",
+      "tw": null
+    },
+    "friend_needs_money": {
+      "en": "Someone you know asks for money for an emergency. Scammers often take over a friend's WhatsApp to ask this.",
+      "next": "Call the person on the number you already have for them before you send anything.",
+      "tw": null
+    },
+    "promise_payback": {
+      "en": "It promises to pay you back soon, which is a common line in fake emergency requests.",
+      "next": "Call the person on their usual number to make sure it's really them.",
+      "tw": null
+    },
+    "new_number": {
+      "en": "The sender says they have a new number or their phone was lost.",
+      "next": "Call their old number or ask a question only they would know before you send anything.",
+      "tw": null
+    },
+    "investment_returns": {
+      "en": "It promises big or guaranteed returns. Real investments can't promise that.",
+      "next": "Don't send money. Check with the regulators before you invest anything.",
+      "tw": null
+    },
+    "too_good_offer": {
+      "en": "It offers a job, loan or free gift you didn't ask for.",
+      "next": "Look the company up yourself, and never pay to receive a job or loan.",
+      "tw": null
+    },
+    "pay_before_delivery": {
+      "en": "The seller wants full payment before delivery.",
+      "next": "Ask for payment on delivery, or check the seller's reports and reviews first. Many online shopping scams take the money and disappear.",
+      "tw": null
+    },
+    "approve_prompt": {
+      "en": "Someone asks you to approve a payment prompt that they will send to your phone. Approving it can send your money to them.",
+      "next": "Only approve a prompt when you started the payment yourself and the amount and name are right.",
+      "tw": null
+    },
+    "remote_app": {
+      "en": "It asks you to install an app or file. Some of these let strangers control your phone.",
+      "next": "Only install apps from the Play Store, and never ones a stranger asks for.",
+      "tw": null
+    },
+    "keep_secret": {
+      "en": "It asks you to keep this secret. Scammers do this so nobody warns you.",
+      "next": "Tell someone you trust and check before you act.",
+      "tw": null
+    },
+    "asks_id_details": {
+      "en": "It asks for your Ghana Card, ID, bank or card details.",
+      "next": "Don't send these by message. Give them only in person or on an official website you opened yourself.",
+      "tw": null
+    },
+    "link_brand_lookalike": {
+      "en": "The link uses the name of a known company, but it isn't that company's website.",
+      "next": "Don't open it. Type the company's real address yourself or call its help line.",
+      "tw": null
+    },
+    "link_hidden_address": {
+      "en": "The link is shortened, so you can't see where it really goes.",
+      "next": "Don't open it unless you trust the sender and expected it.",
+      "tw": null
+    },
+    "link_raw_ip": {
+      "en": "The link goes to a bare number address instead of a named website. Real companies don't do this.",
+      "next": "Don't open it.",
+      "tw": null
+    },
+    "link_disguised_letters": {
+      "en": "The link uses look-alike letters to copy another website's name.",
+      "next": "Don't open it.",
+      "tw": null
+    },
+    "link_risky_ending": {
+      "en": "The link ends in a web ending that scammers use a lot because it's cheap.",
+      "next": "Be careful, and don't enter any details on that page.",
+      "tw": null
+    },
+    "link_known_bad": {
+      "en": "This link is on a list of known dangerous websites.",
+      "next": "Don't open it.",
+      "tw": null
+    },
+    "personal_number_official": {
+      "en": "It claims to be from a network, bank or office but uses an ordinary phone number.",
+      "next": "Official alerts come from the company's own sender name or short code. Call the official help line to check.",
+      "tw": null
+    },
+    "money_alert_from_person": {
+      "en": "It looks like a money received alert but came from an ordinary phone number. Real mobile money alerts come from the network.",
+      "next": "Check your real balance in your network's menu before you do anything.",
+      "tw": null
+    },
+    "number_reported": {
+      "en": "Other people have reported this number.",
+      "next": "Don't send money to this number until you're sure who it is.",
+      "tw": null
+    },
+    "number_reported_many": {
+      "en": "Many people have reported this number.",
+      "next": "Don't send money to this number.",
+      "tw": null
+    },
+    "investment_multiply": {
+      "en": "It promises to multiply your money quickly. That is how fake investment schemes lure people.",
+      "next": "Don't send money. Check with the regulators before you invest anything.",
+      "tw": null
+    },
+    "link_app_file": {
+      "en": "The link downloads an app file from outside the Play Store. Such files can take control of your phone.",
+      "next": "Don't open it. Only install apps from the Play Store.",
+      "tw": null
+    }
+  },
+  "afterRed": {
+    "en": "If you already sent money or shared a code, call your network's help line now, and report it to the Cyber Security Authority on 292 (call or text) or WhatsApp 0501603111.",
+    "tw": null
+  }
+}

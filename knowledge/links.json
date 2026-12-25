@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "notes": "officialDomains lists only domains checked against the organisation's own pages or search results on 2026-12-25. A brand with an empty list is never used to flag a link, because we can't yet tell its real site from a fake one. Fill those in before launch.",
+  "shorteners": [
+    "bit.ly", "bitly.com", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "is.gd", "ow.ly",
+    "shorturl.at", "tiny.cc", "s.id", "t.ly", "rebrand.ly", "goo.su", "shorte.st", "v.gd", "qrco.de"
+  ],
+  "riskyEndings": ["xyz", "top", "click", "icu", "buzz", "cfd", "sbs", "rest", "monster", "cyou", "quest", "bond", "lol"],
+  "brands": [
+    {"name": "MTN", "tokens": ["mtn", "momo", "mtnmomo"], "officialDomains": ["mtn.com.gh", "mtn.com"]},
+    {"name": "Telecel", "tokens": ["telecel", "telecelcash", "vodafone", "vodafonecash"], "officialDomains": ["telecel.com.gh"]},
+    {"name": "Cyber Security Authority", "tokens": ["csa", "cybersecurity"], "officialDomains": ["csa.gov.gh"]},
+    {"name": "Bank of Ghana", "tokens": ["bog", "bankofghana"], "officialDomains": ["bog.gov.gh"]},
+    {"name": "Ghana Revenue Authority", "tokens": ["gra"], "officialDomains": ["gra.gov.gh"]},
+    {"name": "AT", "tokens": ["airteltigo", "atmoney"], "officialDomains": []},
+    {"name": "Ghana Post", "tokens": ["ghanapost", "ghpost"], "officialDomains": []}
+  ]
+}

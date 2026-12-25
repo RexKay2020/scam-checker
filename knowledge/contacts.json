@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "notes": "Official lines that the app must never flag, and that it suggests in its advice. Each entry was read on the source page on the date given. Add the other networks' fraud lines only after reading them on their own pages.",
+  "contacts": [
+    {"org": "Cyber Security Authority", "what": "24-hour reporting line, call or text", "number": "292", "source": "https://csa.gov.gh/cert-gh-alert43.php", "checked": "2026-12-17"},
+    {"org": "Cyber Security Authority", "what": "WhatsApp reporting line", "number": "0501603111", "source": "https://csa.gov.gh/cert-gh-alert43.php", "checked": "2026-12-17"},
+    {"org": "MTN Ghana", "what": "Customer care, toll-free", "number": "100", "source": "https://help-center.mtn.com.gh/hc/en-us/articles/10592692795026-How-do-I-report-Mobile-Money-fraud", "checked": "2026-12-25"},
+    {"org": "MTN Ghana", "what": "Report a fraudulent MoMo number: dial *170#, then 6 (My Wallet), then 4", "number": "*170#", "source": "https://help-center.mtn.com.gh/hc/en-us/articles/10592692795026-How-do-I-report-Mobile-Money-fraud", "checked": "2026-12-25"}
+  ]
+}
