@@ -4,3 +4,4 @@ core/build/
 *.iml
 .idea/
 .kotlin/
+local.properties

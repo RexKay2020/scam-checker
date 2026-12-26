@@ -15,7 +15,9 @@ next step. It is plain Kotlin with no Android code, so the Android app can use i
 | `knowledge/explanations.json` | The words people read for each warning sign, in English. Twi is left empty on purpose until Twi speakers write and check it |
 | `knowledge/scam_cards.md` | Ten "learn the common tricks" cards, each with its source |
 | `testdata/seed_messages.csv` | 40 scam and 40 genuine example messages, written from official warnings and news (all made up, none real) |
-| `core/` | The checker: rules, link checks, number checks, verdict, explanations, an evaluation tool and 12 unit tests |
+| `core/` | The checker: rules, link checks, number checks, verdict, explanations, an evaluation tool and 15 unit tests |
+| `app/` | The Android app: share a message or screenshot into it, or paste one, and see red, amber or green with reasons, read aloud, plus the common tricks cards |
+| `.github/workflows/android.yml` | GitHub builds and tests everything on each push and keeps the install file (`app-debug.apk`) for 30 days |
 
 ## How it decides
 
@@ -31,9 +33,18 @@ next step. It is plain Kotlin with no Android code, so the Android app can use i
   reports from the shared list plug in through `ReportSource`, and the online bad-link list through `LinkReputation`.
 - The on-device AI model will plug in as `extraSignals` once it is trained.
 
-## Run it
+## Get the app on a phone
 
-Needs Java 17 or newer and Gradle 8.
+1. Open the repository's **Actions** tab on GitHub and the latest "Build the Android app" run.
+2. Download **scam-checker-app** at the bottom of the run, unzip it, and copy `app-debug.apk` to an Android phone (Android 8 or newer).
+3. Open it on the phone and allow installing from that source when Android asks. This is a test build, not a Play Store app.
+
+The app asks for no permissions: no texts, contacts, calls or location, and it works without internet.
+
+## Run it on a computer
+
+Needs Java 17 or newer and Gradle 8. The app module is only built where the Android SDK is installed
+(`ANDROID_HOME` set, or `sdk.dir` in `local.properties`); without it, Gradle builds and tests `core` only.
 
 ```
 gradle :core:test

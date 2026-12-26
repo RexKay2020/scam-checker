@@ -1,9 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
+    kotlin("jvm")
     application
 }
-
-repositories { mavenCentral() }
 
 dependencies {
     // org.json is built into Android, so the same code runs in the app unchanged.

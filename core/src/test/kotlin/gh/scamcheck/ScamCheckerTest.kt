@@ -88,3 +88,30 @@ class ScamCheckerTest {
         assertTrue(falseRed.size * 100 < genuine.size * 2 + 1, "False reds: ${falseRed.map { it["id"] }}")
     }
 }
+
+class PresentationTest {
+    private val dir = File("../knowledge").takeIf { it.isDirectory } ?: File("knowledge")
+    private val checker = ScamChecker(loadKnowledge(dir))
+    private val explainer = Explainer(File(dir, "explanations.json").readText())
+
+    @Test fun `red screen has a reason, a next step and the report line`() {
+        val s = explainer.screenFor(checker.check(CheckInput("Send me the code we just sent to your phone")))
+        assertEquals(Verdict.RED, s.verdict)
+        assertTrue(s.reasons.isNotEmpty() && s.reasons.all { it.next.isNotBlank() })
+        assertTrue(s.ifAlreadySent!!.contains("292"))
+        assertTrue(s.speech.startsWith(s.headline))
+    }
+
+    @Test fun `green screen has no report line`() {
+        val s = explainer.screenFor(checker.check(CheckInput("Happy birthday my brother!")))
+        assertEquals(Verdict.GREEN, s.verdict)
+        assertEquals(null, s.ifAlreadySent)
+    }
+
+    @Test fun `scam cards parse into ten cards without link addresses`() {
+        val cards = ScamCards.parse(File(dir, "scam_cards.md").readText())
+        assertEquals(10, cards.size)
+        assertTrue(cards.all { c -> c.lines.isNotEmpty() && c.lines.none { it.second.contains("https://") } })
+        assertEquals("Do this", cards.first().lines.first { it.first == "Do this" }.first)
+    }
+}
