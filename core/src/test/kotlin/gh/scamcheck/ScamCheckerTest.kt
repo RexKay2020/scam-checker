@@ -115,3 +115,39 @@ class PresentationTest {
         assertEquals("Do this", cards.first().lines.first { it.first == "Do this" }.first)
     }
 }
+
+class SellerAndNotesTest {
+    private val dir = File("../knowledge").takeIf { it.isDirectory } ?: File("knowledge")
+    private val knowledge = loadKnowledge(dir)
+    private val checker = ScamChecker(knowledge)
+    private val explainer = Explainer(File(dir, "explanations.json").readText())
+
+    @Test fun `a seller who only wants payment first is amber, not red`() {
+        val r = SellerCheck.check(checker, null, mapOf("seller_pay_first" to true))
+        assertEquals(Verdict.AMBER, r.verdict)
+    }
+
+    @Test fun `a seller with most warning signs is red`() {
+        val yes = SellerCheck.questions.associate { it.id to true }
+        assertEquals(Verdict.RED, SellerCheck.check(checker, null, yes).verdict)
+    }
+
+    @Test fun `a reported seller number is red even with clean answers`() {
+        val c = ScamChecker(knowledge, reports = { if (it == "0551234567") ReportInfo(15, "fake_seller") else null })
+        val r = SellerCheck.check(c, "+233 55 123 4567", emptyMap())
+        assertEquals(Verdict.RED, r.verdict)
+        assertEquals("number_reported_many", r.signals.first().id)
+    }
+
+    @Test fun `a lone number or link says what green means`() {
+        assertEquals("number_not_reported", checker.check(CheckInput("0244123456")).signals.single().id)
+        assertEquals("link_no_warning", checker.check(CheckInput("https://example.com/shop")).signals.single().id)
+        assertEquals(Verdict.GREEN, checker.check(CheckInput("0244123456")).verdict)
+        assertTrue(checker.check(CheckInput("Happy birthday my brother!")).signals.isEmpty())
+    }
+
+    @Test fun `every seller question and note has explanation text`() {
+        val ids = SellerCheck.questions.map { it.id } + listOf("number_not_reported", "link_no_warning")
+        assertTrue(ids.all(explainer::hasExplanation), "Missing: ${ids.filterNot(explainer::hasExplanation)}")
+    }
+}

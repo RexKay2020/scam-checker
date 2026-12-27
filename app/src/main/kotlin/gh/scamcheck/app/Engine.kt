@@ -12,6 +12,7 @@ import gh.scamcheck.ResultScreen
 import gh.scamcheck.ScamCard
 import gh.scamcheck.ScamCards
 import gh.scamcheck.ScamChecker
+import gh.scamcheck.SellerCheck
 import gh.scamcheck.screenFor
 import java.io.IOException
 
@@ -23,6 +24,9 @@ class Engine private constructor(
 ) {
     fun check(text: String, sender: String?): ResultScreen =
         explainer.screenFor(checker.check(CheckInput(text.trim(), sender?.trim()?.ifBlank { null })))
+
+    fun checkSeller(number: String, answers: Map<String, Boolean>): ResultScreen =
+        explainer.screenFor(SellerCheck.check(checker, number.trim().ifBlank { null }, answers), max = 3)
 
     companion object {
         @Volatile private var instance: Engine? = null

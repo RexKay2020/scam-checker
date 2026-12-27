@@ -13,8 +13,8 @@ data class ResultScreen(
     data class Reason(val why: String, val next: String)
 }
 
-fun Explainer.screenFor(r: CheckResult, lang: String = "en"): ResultScreen {
-    val reasons = reasons(r, lang).map { (why, next) -> ResultScreen.Reason(why, next) }
+fun Explainer.screenFor(r: CheckResult, lang: String = "en", max: Int = 2): ResultScreen {
+    val reasons = reasons(r, lang, max).map { (why, next) -> ResultScreen.Reason(why, next) }
     val after = if (r.verdict == Verdict.RED) afterRed(lang) else null
     val headline = headline(r.verdict, lang)
     val speech = buildString {

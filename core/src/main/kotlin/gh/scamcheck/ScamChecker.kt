@@ -26,7 +26,7 @@ class ScamChecker(
         extraSignals?.invoke(input)?.let { signals += it }
 
         val grouped = signals.groupBy { it.id }.map { (_, same) -> same.maxBy { it.weight } }
-        val unique = if (grouped.all { it.booster }) emptyList() else grouped
+        val unique = (if (grouped.all { it.booster }) emptyList() else grouped).ifEmpty { notesWhenClean(input, links, numbers) }
         val score = unique.sumOf { it.weight }
         val verdict = when {
             unique.any { it.weight >= 3 } || score >= 3 -> Verdict.RED
@@ -34,6 +34,19 @@ class ScamChecker(
             else -> Verdict.GREEN
         }
         return CheckResult(verdict, score, unique.sortedByDescending { it.weight }, links, numbers)
+    }
+
+    /**
+     * When nothing is wrong and the person only typed a number or a link, say what "green" means for it,
+     * so a clean result isn't read as "this number is safe". These notes weigh nothing.
+     */
+    private fun notesWhenClean(input: CheckInput, links: List<FoundLink>, numbers: List<String>): List<Signal> {
+        val words = input.text.trim().split(Regex("\\s+")).size
+        return when {
+            words <= 4 && numbers.isNotEmpty() -> listOf(Signal("number_not_reported", 0, "none", numbers.first()))
+            words <= 4 && links.isNotEmpty() -> listOf(Signal("link_no_warning", 0, "none", links.first().raw))
+            else -> emptyList()
+        }
     }
 
     /** Check a single number typed or pasted by the person. */

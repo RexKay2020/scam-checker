@@ -1,5 +1,6 @@
 package gh.scamcheck.app
 
+import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -24,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -40,12 +43,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import gh.scamcheck.ResultScreen
 import gh.scamcheck.ScamCard
+import gh.scamcheck.SellerCheck
 import gh.scamcheck.Verdict
 
 private sealed interface Page {
     data object Input : Page
-    data class Result(val screen: ResultScreen) : Page
+    data class Result(val screen: ResultScreen, val checked: String) : Page
     data object Cards : Page
+    data object Seller : Page
 }
 
 @Composable
@@ -65,7 +70,7 @@ fun ScamCheckerApp(
     fun runCheck() {
         if (text.isBlank()) return
         stopSpeaking()
-        page = Page.Result(engine.check(text, sender))
+        page = Page.Result(engine.check(text, sender), text)
     }
 
     fun useImage(uri: Uri) {
@@ -109,15 +114,29 @@ fun ScamCheckerApp(
                         onCheck = ::runCheck,
                         onPickImage = { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                         onCards = { page = Page.Cards },
+                        onSeller = { page = Page.Seller },
                     )
                     is Page.Result -> ResultPage(
                         screen = p.screen,
-                        checked = text,
+                        checked = p.checked,
+                        onWrong = {
+                            val report = "Scam Checker said \"${p.screen.headline}\" for this, and I think that's wrong:\n\n${p.checked}"
+                            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
+                            context.startActivity(Intent.createChooser(send, "Tell the app maker"))
+                        },
                         onSpeak = { if (!speak(p.screen.speech)) status = "Reading aloud isn't ready yet on this phone." },
                         onAgain = { stopSpeaking(); text = ""; sender = ""; page = Page.Input },
                         onCards = { stopSpeaking(); page = Page.Cards },
                     )
                     Page.Cards -> CardsPage(engine.cards) { page = Page.Input }
+                    Page.Seller -> SellerPage(
+                        onCheck = { number, answers ->
+                            val summary = "Seller check" + (if (number.isNotBlank()) " for $number" else "") + ": " +
+                                SellerCheck.questions.joinToString("; ") { q -> "${q.text} ${if (answers[q.id] == true) "Yes" else "No"}" }
+                            page = Page.Result(engine.checkSeller(number, answers), summary)
+                        },
+                        onBack = { page = Page.Input },
+                    )
                 }
             }
         }
@@ -132,6 +151,7 @@ private fun InputPage(
     onCheck: () -> Unit,
     onPickImage: () -> Unit,
     onCards: () -> Unit,
+    onSeller: () -> Unit,
 ) {
     val clipboard = LocalClipboardManager.current
     Column(
@@ -161,6 +181,7 @@ private fun InputPage(
         Button(onClick = onCheck, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text("Check", style = MaterialTheme.typography.titleMedium)
         }
+        OutlinedButton(onClick = onSeller, modifier = Modifier.fillMaxWidth()) { Text("Buying online? Check a seller") }
         TextButton(onClick = onCards) { Text("Learn the common tricks") }
         Spacer(Modifier.height(8.dp))
         Text(
@@ -180,6 +201,7 @@ private fun colours(v: Verdict): Pair<Color, Color> = when (v) {
 private fun ResultPage(
     screen: ResultScreen,
     checked: String,
+    onWrong: () -> Unit,
     onSpeak: () -> Unit,
     onAgain: () -> Unit,
     onCards: () -> Unit,
@@ -206,6 +228,7 @@ private fun ResultPage(
             OutlinedButton(onClick = onAgain) { Text("Check another") }
         }
         TextButton(onClick = onCards) { Text("Learn the common tricks") }
+        TextButton(onClick = onWrong) { Text("Was this wrong? Tell the app maker") }
         Text("What was checked", style = MaterialTheme.typography.labelLarge)
         Text(checked.take(600), style = MaterialTheme.typography.bodySmall)
     }
@@ -234,5 +257,33 @@ private fun CardsPage(cards: List<ScamCard>, onBack: () -> Unit) {
             }
         }
         item { Spacer(Modifier.height(24.dp)) }
+    }
+}
+
+@Composable
+private fun SellerPage(onCheck: (String, Map<String, Boolean>) -> Unit, onBack: () -> Unit) {
+    var number by remember { mutableStateOf("") }
+    var answers by remember { mutableStateOf(mapOf<String, Boolean>()) }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        TextButton(onClick = onBack) { Text("Back") }
+        Text("Check a seller", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Answer what you know about the TikTok, Instagram or WhatsApp seller before you pay.", style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(
+            value = number, onValueChange = { number = it },
+            label = { Text("Seller's mobile money number (optional)") },
+            singleLine = true, modifier = Modifier.fillMaxWidth(),
+        )
+        SellerCheck.questions.forEach { q ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(q.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f).padding(end = 12.dp))
+                Switch(checked = answers[q.id] == true, onCheckedChange = { yes -> answers = answers + (q.id to yes) })
+            }
+        }
+        Button(onClick = { onCheck(number, answers) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text("Check this seller", style = MaterialTheme.typography.titleMedium)
+        }
     }
 }

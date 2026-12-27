@@ -165,6 +165,46 @@
       "en": "The link downloads an app file from outside the Play Store. Such files can take control of your phone.",
       "next": "Don't open it. Only install apps from the Play Store.",
       "tw": null
+    },
+    "seller_pay_first": {
+      "en": "They want full payment before delivery. That's the main way fake sellers take money.",
+      "next": "Ask for payment on delivery, or pay a small deposit only after checking reviews from real buyers.",
+      "tw": null
+    },
+    "seller_no_pod": {
+      "en": "They refused payment on delivery or meeting in person.",
+      "next": "Be very careful. If you pay first, you can't get the money back if nothing comes.",
+      "tw": null
+    },
+    "seller_too_cheap": {
+      "en": "The price is much lower than in shops. Fake sellers use low prices to rush people.",
+      "next": "Compare the price with a shop you know before you pay.",
+      "tw": null
+    },
+    "seller_rush": {
+      "en": "They're rushing you to pay.",
+      "next": "Take your time. A real seller will still sell to you tomorrow.",
+      "tw": null
+    },
+    "seller_new_account": {
+      "en": "Their page is new or has few real reviews.",
+      "next": "Look for buyers who received their goods, and ask people you know about the seller.",
+      "tw": null
+    },
+    "seller_name_mismatch": {
+      "en": "The mobile money name doesn't match the shop's name.",
+      "next": "Ask why before you send. Scammers often use other people's wallets.",
+      "tw": null
+    },
+    "number_not_reported": {
+      "en": "Nobody has reported this number in the app yet. That doesn't prove it's safe.",
+      "next": "If they ask for money or a code, check with someone you trust first.",
+      "tw": null
+    },
+    "link_no_warning": {
+      "en": "The address of this link doesn't look like a known trick, but the app can't see what's on the page.",
+      "next": "Only enter details on a page you opened yourself, not from a message.",
+      "tw": null
     }
   },
   "afterRed": {

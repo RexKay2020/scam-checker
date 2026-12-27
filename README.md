@@ -15,8 +15,8 @@ next step. It is plain Kotlin with no Android code, so the Android app can use i
 | `knowledge/explanations.json` | The words people read for each warning sign, in English. Twi is left empty on purpose until Twi speakers write and check it |
 | `knowledge/scam_cards.md` | Ten "learn the common tricks" cards, each with its source |
 | `testdata/seed_messages.csv` | 40 scam and 40 genuine example messages, written from official warnings and news (all made up, none real) |
-| `core/` | The checker: rules, link checks, number checks, verdict, explanations, an evaluation tool and 15 unit tests |
-| `app/` | The Android app: share a message or screenshot into it, or paste one, and see red, amber or green with reasons, read aloud, plus the common tricks cards |
+| `core/` | The checker: rules, link checks, number checks, verdict, explanations, an evaluation tool and 20 unit tests |
+| `app/` | The Android app: share a message or screenshot into it, or paste one, and see red, amber or green with reasons, read aloud; a seller check for online shopping; the common tricks cards; and a "was this wrong?" button that lets a tester send the result to you |
 | `.github/workflows/android.yml` | GitHub builds and tests everything on each push and keeps the install file (`app-debug.apk`) for 30 days |
 
 ## How it decides
@@ -32,6 +32,11 @@ next step. It is plain Kotlin with no Android code, so the Android app can use i
 - Numbers: Ghana numbers are written one way (0244123456) so reports match; official lines are never flagged;
   reports from the shared list plug in through `ReportSource`, and the online bad-link list through `LinkReputation`.
 - The on-device AI model will plug in as `extraSignals` once it is trained.
+- A lone number or link with nothing wrong says what green means ("Nobody has reported this number in the app yet"),
+  so a clean result isn't read as "safe".
+- Seller check: six yes/no questions (payment first, no pay on delivery, very low price, rushing, new page, name
+  mismatch) plus reports on the seller's number. The questions alone give amber; only most of them, or reports on
+  the number, give red, because many honest sellers ask for payment first.
 
 ## Get the app on a phone
 
